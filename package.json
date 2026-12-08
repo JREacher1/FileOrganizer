@@ -1,0 +1,28 @@
+
+{
+  "name": "file-organizer-cli",
+  "version": "1.0.0",
+  "description": "Program do organizowania plików.",
+  "type": "module",
+  "main": "./src/organizer.js",
+  "bin": {
+    "file-organizer": "./bin/cli.js"
+  },
+  "exports": {
+    ".": "./src/organizer.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
