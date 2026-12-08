@@ -1,17 +1,18 @@
 
 import path from "node:path";
+
 import { loadConfig } from "./config.js";
 import { organizeFiles } from "./organizer.js";
+import { initializeConfig } from "./init.js";
 import { printSummary } from "./logger.js";
 
-// Po wykonaniu organizeFiles:
-printSummary(results, options.dryRun);
 function parseArguments(args) {
   const options = {
     directory: null,
     config: null,
     dryRun: false,
     onConflict: "skip",
+    init: false,
     help: false
   };
 
@@ -22,6 +23,10 @@ function parseArguments(args) {
       case "--help":
       case "-h":
         options.help = true;
+        break;
+
+      case "--init":
+        options.init = true;
         break;
 
       case "--dry-run":
@@ -72,13 +77,14 @@ Options:
   -c, --config <path>       Configuration file
   --dry-run                 Preview without moving files
   --on-conflict <strategy> skip | rename
+  --init                    Generate default configuration
   -h, --help                Show help
 
 Examples:
+  file-organizer --init
   file-organizer ./downloads
   file-organizer ./downloads --dry-run
-  file-organizer ./downloads --config ./organizer.config.json
-  file-organizer ./downloads --on-conflict rename
+  file-organizer ./downloads --config ./custom-config.json
 `);
 }
 
@@ -88,6 +94,16 @@ export async function runCli(args = process.argv.slice(2)) {
 
     if (options.help) {
       showHelp();
+      return;
+    }
+
+    if (options.init) {
+      const configPath = await initializeConfig();
+
+      console.log(
+        `Configuration created successfully: ${configPath}`
+      );
+
       return;
     }
 
@@ -112,28 +128,12 @@ export async function runCli(args = process.argv.slice(2)) {
       onConflict: options.onConflict
     });
 
-    for (const item of results.moved) {
-      console.log(
-        `${options.dryRun ? "[PREVIEW]" : "[MOVED]"} ${item.file} -> ${item.destination}`
-      );
-    }
-
-    for (const file of results.skipped) {
-      console.log(`[SKIPPED] ${file}`);
-    }
-
-    for (const item of results.errors) {
-      console.error(`[ERROR] ${item.file}: ${item.error}`);
-    }
-
-    console.log("\nSummary:");
-    console.log(`Moved: ${results.moved.length}`);
-    console.log(`Skipped: ${results.skipped.length}`);
-    console.log(`Errors: ${results.errors.length}`);
+    printSummary(results, options.dryRun);
 
     if (results.errors.length > 0) {
       process.exitCode = 1;
     }
+
   } catch (error) {
     console.error(`\nError: ${error.message}`);
     process.exitCode = 1;

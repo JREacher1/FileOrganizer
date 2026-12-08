@@ -1,7 +1,6 @@
-
-{
-  "categories": {
-    "Images": [
+export const DEFAULT_CONFIG = {
+  categories: {
+    Images: [
       ".jpg",
       ".jpeg",
       ".png",
@@ -9,46 +8,45 @@
       ".svg",
       ".webp"
     ],
-    "Documents": [
+    Documents: [
       ".pdf",
       ".doc",
       ".docx",
       ".odt",
       ".rtf"
     ],
-    "Videos": [
+    Videos: [
       ".mp4",
       ".avi",
       ".mov",
       ".mkv"
     ],
-    "Archives": [
+    Archives: [
       ".zip",
       ".rar",
       ".7z",
       ".tar",
       ".gz"
     ],
-    "Code": [
+    Code: [
       ".js",
       ".ts",
       ".jsx",
       ".tsx",
       ".html",
-      ".css",
-      ".json"
+      ".css"
     ],
-    "Audio": [
+    Audio: [
       ".mp3",
       ".wav",
       ".ogg",
       ".flac"
     ],
-    "Text": [
+    Text: [
       ".txt",
       ".md",
       ".csv"
     ]
   },
-  "defaultCategory": null
-}
+  defaultCategory: null
+};
